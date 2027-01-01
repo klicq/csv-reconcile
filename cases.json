@@ -1,0 +1,142 @@
+[
+  {
+    "category": "numeric-looking text",
+    "keys": [
+      "sku"
+    ],
+    "before": "sku,site,description\r\n001255,E,1e03\r\n001257,E,0003\r\n001256,W,3.00\r\n001254,W,1e03\r\n",
+    "after": "description,site,sku\r\n10000000000000000000,W,001258\r\n-0,E,001255\r\n1e03,W,001254\r\n3.00,W,001256\r\n",
+    "expected": {
+      "added": [
+        {
+          "sku": "001258",
+          "site": "W",
+          "description": "10000000000000000000"
+        }
+      ],
+      "removed": [
+        {
+          "sku": "001257",
+          "site": "E",
+          "description": "0003"
+        }
+      ],
+      "changed": [
+        {
+          "key": {
+            "sku": "001255"
+          },
+          "fields": {
+            "description": {
+              "from": "1e03",
+              "to": "-0"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "category": "empty and padded values",
+    "keys": [
+      "sku",
+      "site"
+    ],
+    "before": "sku,site,description\r\n006852,E,end  \r\n006852,W,  arch\r\n006853,E,  arch\r\n006853,W, \r\n",
+    "after": "description,site,sku\r\nend  ,W,006854\r\n ,W,006853\r\nend  ,E,006852\r\n ,W,006852\r\n",
+    "expected": {
+      "added": [
+        {
+          "sku": "006854",
+          "site": "W",
+          "description": "end  "
+        }
+      ],
+      "removed": [
+        {
+          "sku": "006853",
+          "site": "E",
+          "description": "  arch"
+        }
+      ],
+      "changed": [
+        {
+          "key": {
+            "sku": "006852",
+            "site": "W"
+          },
+          "fields": {
+            "description": {
+              "from": "  arch",
+              "to": " "
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "category": "Unicode",
+    "keys": [
+      "sku"
+    ],
+    "before": "sku,site,description\r\n001518,E,São Paulo\r\n001517,W,東京\r\n001516,E,Jalapeño\r\n001515,W,पुणे\r\n",
+    "after": "note,description,site,sku\r\nheld,São Paulo,W,001517\r\nheld,पुणे,W,001515\r\nrestocked,Jalapeño,W,001519\r\nheld,Jalapeño,E,001516\r\n",
+    "expected": {
+      "added": [
+        {
+          "sku": "001519",
+          "site": "W",
+          "description": "Jalapeño",
+          "note": "restocked"
+        }
+      ],
+      "removed": [
+        {
+          "sku": "001518",
+          "site": "E",
+          "description": "São Paulo"
+        }
+      ],
+      "changed": [
+        {
+          "key": {
+            "sku": "001515"
+          },
+          "fields": {
+            "note": {
+              "from": null,
+              "to": "held"
+            }
+          }
+        },
+        {
+          "key": {
+            "sku": "001516"
+          },
+          "fields": {
+            "note": {
+              "from": null,
+              "to": "held"
+            }
+          }
+        },
+        {
+          "key": {
+            "sku": "001517"
+          },
+          "fields": {
+            "note": {
+              "from": null,
+              "to": "held"
+            },
+            "description": {
+              "from": "東京",
+              "to": "São Paulo"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

@@ -19,3 +19,9 @@ Both UTF-8 files must fit in memory. Duplicate or empty keys stop the comparison
 ## Tests
 
 Run `python3 -m unittest -v` in the project directory with Python 3.11+.
+
+The [current regression pack](cases.json) contains paired CSV inputs and
+expected edits. The generator knows which records it changed before serializing
+them, so the tests can catch errors in both parsing and comparison. The suite
+also exercises 300 generated combinations on every run. On selected days GitHub
+Actions rotates the checked-in examples. Older packs are available through Git.
