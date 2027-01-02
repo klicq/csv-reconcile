@@ -1,138 +1,138 @@
 [
   {
-    "category": "numeric-looking text",
-    "keys": [
-      "sku"
-    ],
-    "before": "sku,site,description\r\n001255,E,1e03\r\n001257,E,0003\r\n001256,W,3.00\r\n001254,W,1e03\r\n",
-    "after": "description,site,sku\r\n10000000000000000000,W,001258\r\n-0,E,001255\r\n1e03,W,001254\r\n3.00,W,001256\r\n",
-    "expected": {
-      "added": [
-        {
-          "sku": "001258",
-          "site": "W",
-          "description": "10000000000000000000"
-        }
-      ],
-      "removed": [
-        {
-          "sku": "001257",
-          "site": "E",
-          "description": "0003"
-        }
-      ],
-      "changed": [
-        {
-          "key": {
-            "sku": "001255"
-          },
-          "fields": {
-            "description": {
-              "from": "1e03",
-              "to": "-0"
-            }
-          }
-        }
-      ]
-    }
-  },
-  {
-    "category": "empty and padded values",
-    "keys": [
-      "sku",
-      "site"
-    ],
-    "before": "sku,site,description\r\n006852,E,end  \r\n006852,W,  arch\r\n006853,E,  arch\r\n006853,W, \r\n",
-    "after": "description,site,sku\r\nend  ,W,006854\r\n ,W,006853\r\nend  ,E,006852\r\n ,W,006852\r\n",
-    "expected": {
-      "added": [
-        {
-          "sku": "006854",
-          "site": "W",
-          "description": "end  "
-        }
-      ],
-      "removed": [
-        {
-          "sku": "006853",
-          "site": "E",
-          "description": "  arch"
-        }
-      ],
-      "changed": [
-        {
-          "key": {
-            "sku": "006852",
-            "site": "W"
-          },
-          "fields": {
-            "description": {
-              "from": "  arch",
-              "to": " "
-            }
-          }
-        }
-      ]
-    }
-  },
-  {
     "category": "Unicode",
     "keys": [
       "sku"
     ],
-    "before": "sku,site,description\r\n001518,E,São Paulo\r\n001517,W,東京\r\n001516,E,Jalapeño\r\n001515,W,पुणे\r\n",
-    "after": "note,description,site,sku\r\nheld,São Paulo,W,001517\r\nheld,पुणे,W,001515\r\nrestocked,Jalapeño,W,001519\r\nheld,Jalapeño,E,001516\r\n",
+    "before": "sku,site,description\r\n007671,E,पुणे\r\n007669,E,पुणे\r\n007670,W,Jalapeño\r\n007668,W,पुणे\r\n",
+    "after": "description,site,sku\r\nपुणे,W,007668\r\nपुणे,E,007669\r\n東京,W,007672\r\n東京,W,007670\r\n",
     "expected": {
       "added": [
         {
-          "sku": "001519",
+          "sku": "007672",
           "site": "W",
-          "description": "Jalapeño",
-          "note": "restocked"
+          "description": "東京"
         }
       ],
       "removed": [
         {
-          "sku": "001518",
+          "sku": "007671",
           "site": "E",
-          "description": "São Paulo"
+          "description": "पुणे"
         }
       ],
       "changed": [
         {
           "key": {
-            "sku": "001515"
+            "sku": "007670"
+          },
+          "fields": {
+            "description": {
+              "from": "Jalapeño",
+              "to": "東京"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "category": "embedded line breaks",
+    "keys": [
+      "sku",
+      "site"
+    ],
+    "before": "sku,site,description\r\n005404,W,\"a\n\nb\"\r\n005403,E,\"line 1\r\nline 2\"\r\n005404,E,\"row one\nrow two\"\r\n005403,W,\"line 1\r\nline 2\"\r\n",
+    "after": "description,site,sku\r\n\"a\n\nb\",W,005404\r\n\"line 1\r\nline 2\",E,005403\r\n\"line 1\r\nline 2\",W,005405\r\n\"a\n\nb\",W,005403\r\n",
+    "expected": {
+      "added": [
+        {
+          "sku": "005405",
+          "site": "W",
+          "description": "line 1\r\nline 2"
+        }
+      ],
+      "removed": [
+        {
+          "sku": "005404",
+          "site": "E",
+          "description": "row one\nrow two"
+        }
+      ],
+      "changed": [
+        {
+          "key": {
+            "sku": "005403",
+            "site": "W"
+          },
+          "fields": {
+            "description": {
+              "from": "line 1\r\nline 2",
+              "to": "a\n\nb"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "category": "numeric-looking text",
+    "keys": [
+      "sku"
+    ],
+    "before": "sku,site,description\r\n000621,E,-0\r\n000622,W,3.00\r\n000620,W,1e03\r\n000623,E,3.00\r\n",
+    "after": "note,description,site,sku\r\nrestocked,1e03,W,000620\r\n,1e03,W,000624\r\nrestocked,10000000000000000000,E,000621\r\n,3.00,W,000622\r\n",
+    "expected": {
+      "added": [
+        {
+          "sku": "000624",
+          "site": "W",
+          "description": "1e03",
+          "note": ""
+        }
+      ],
+      "removed": [
+        {
+          "sku": "000623",
+          "site": "E",
+          "description": "3.00"
+        }
+      ],
+      "changed": [
+        {
+          "key": {
+            "sku": "000620"
           },
           "fields": {
             "note": {
               "from": null,
-              "to": "held"
+              "to": "restocked"
             }
           }
         },
         {
           "key": {
-            "sku": "001516"
+            "sku": "000621"
           },
           "fields": {
             "note": {
               "from": null,
-              "to": "held"
-            }
-          }
-        },
-        {
-          "key": {
-            "sku": "001517"
-          },
-          "fields": {
-            "note": {
-              "from": null,
-              "to": "held"
+              "to": "restocked"
             },
             "description": {
-              "from": "東京",
-              "to": "São Paulo"
+              "from": "-0",
+              "to": "10000000000000000000"
+            }
+          }
+        },
+        {
+          "key": {
+            "sku": "000622"
+          },
+          "fields": {
+            "note": {
+              "from": null,
+              "to": ""
             }
           }
         }
